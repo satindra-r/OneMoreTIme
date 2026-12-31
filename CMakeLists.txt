@@ -26,7 +26,7 @@ FetchContent_Declare(SFML
 
 FetchContent_MakeAvailable(SFML)
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cc)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cc  src/*.hh)
 
 add_executable(OneMoreTIme ${SOURCES})
 target_compile_definitions(OneMoreTIme PRIVATE ASSET_DIR="${CMAKE_SOURCE_DIR}/assets/")

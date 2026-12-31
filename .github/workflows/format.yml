@@ -1,0 +1,19 @@
+name: Check formatting
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  clang-format:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check src against .clang-format
+        run: |
+          find src -type f \( -name '*.cc' -o -name '*.cpp' -o -name '*.hh' -o -name '*.cppm' \) -print0 |
+            xargs -0 pipx run clang-format==19.1.7 --dry-run --Werror --style=file
