@@ -28,5 +28,5 @@ endif()
 
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
-add_executable(OneMoreTIme main.cpp)
+add_executable(OneMoreTIme src/main.cpp)
 target_link_libraries(OneMoreTIme PRIVATE raylib raylib_cpp)
