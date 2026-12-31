@@ -1,13 +1,29 @@
 #include <raylib-cpp.hpp>
 
-int main() {
-    raylib::Window window(800, 450, "OneMoreTime");
-    window.SetTargetFPS(30);
+class Game {
+public:
+    raylib::Window window;
 
-    while (!raylib::Window::ShouldClose()) {
+    Game(int width, int height, const std::string& title)
+        : window(width, height, title) {
+        window.SetTargetFPS(30);
+    }
+
+    void render() {
         window.BeginDrawing();
         window.ClearBackground(RAYWHITE);
         DrawText("Hello World!", 320, 200, 30, DARKGRAY);
         window.EndDrawing();
     }
+
+    void run() {
+        while (!raylib::Window::ShouldClose()) {
+            render();
+        }
+    }
+};
+
+int main() {
+    Game g = Game(800, 450, "OneMoreTIme");
+    g.run();
 }
