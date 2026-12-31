@@ -1,3 +1,5 @@
+#pragma once
+
 #include <SFML/Graphics.hpp>
 #include <string>
 
@@ -39,8 +41,3 @@ private:
     sf::Font font;
     sf::Text hello;
 };
-
-int main() {
-    Game game(800, 450, "OneMoreTIme");
-    game.run();
-}

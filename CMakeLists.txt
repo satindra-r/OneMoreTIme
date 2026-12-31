@@ -6,13 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 set(BUILD_SHARED_LIBS OFF)
-if (MSVC)
+if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     set(SFML_USE_STATIC_STD_LIBS ON)
-elseif (MINGW)
+elseif(MINGW)
     set(SFML_USE_STATIC_STD_LIBS ON)
     add_link_options(-static)
-endif ()
+endif()
 
 include(FetchContent)
 set(SFML_BUILD_NETWORK OFF)
@@ -26,6 +26,8 @@ FetchContent_Declare(SFML
 
 FetchContent_MakeAvailable(SFML)
 
-add_executable(OneMoreTIme src/main.cpp)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cc)
+
+add_executable(OneMoreTIme ${SOURCES})
 target_compile_definitions(OneMoreTIme PRIVATE ASSET_DIR="${CMAKE_SOURCE_DIR}/assets/")
 target_link_libraries(OneMoreTIme PRIVATE SFML::Graphics SFML::Audio)
